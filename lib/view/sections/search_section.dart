@@ -1,8 +1,9 @@
+import 'package:bookss/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
-import '../models/thesis.dart';
-import '../controllers/thesis_controller.dart';
-import '../services/typeahead_utils.dart';
+import '../../models/thesis.dart';
+import '../../controllers/thesis_controller.dart';
+import '../../core/typeahead_utils.dart';
 
 class SearchSection extends StatelessWidget {
   final TextEditingController searchController;
@@ -52,7 +53,7 @@ class SearchSection extends StatelessWidget {
             // Search mode switch
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F7FA),
+                color: AppColors.cardBackground,
                 borderRadius: BorderRadius.circular(12),
               ),
               margin: const EdgeInsets.only(bottom: 12),
@@ -67,7 +68,7 @@ class SearchSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               searchMode == 'title'
-                                  ? const Color(0xFF2563FF)
+                                  ? AppColors.primary
                                   : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -78,7 +79,7 @@ class SearchSection extends StatelessWidget {
                             color:
                                 searchMode == 'title'
                                     ? Colors.white
-                                    : const Color(0xFF2563FF),
+                                    : AppColors.primary,
                           ),
                         ),
                       ),
@@ -94,7 +95,7 @@ class SearchSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               searchMode == 'author'
-                                  ? const Color(0xFF2563FF)
+                                  ? AppColors.primary
                                   : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -105,7 +106,7 @@ class SearchSection extends StatelessWidget {
                             color:
                                 searchMode == 'author'
                                     ? Colors.white
-                                    : const Color(0xFF2563FF),
+                                    : AppColors.primary,
                           ),
                         ),
                       ),
@@ -129,7 +130,7 @@ class SearchSection extends StatelessWidget {
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: const Color(0xFFF5F7FA),
+                fillColor: AppColors.cardBackground,
               ),
               onSubmitted: (_) => onSearch(),
             ),
@@ -137,7 +138,7 @@ class SearchSection extends StatelessWidget {
             // Degree switch (styled like search mode switch, using string)
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F7FA),
+                color: AppColors.cardBackground,
                 borderRadius: BorderRadius.circular(12),
               ),
               margin: const EdgeInsets.only(bottom: 12),
@@ -152,7 +153,7 @@ class SearchSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               degreeType == 'Master'
-                                  ? const Color(0xFF2563FF)
+                                  ? AppColors.primary
                                   : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -163,7 +164,7 @@ class SearchSection extends StatelessWidget {
                             color:
                                 degreeType == 'Master'
                                     ? Colors.white
-                                    : const Color(0xFF2563FF),
+                                    : AppColors.primary,
                           ),
                         ),
                       ),
@@ -180,7 +181,7 @@ class SearchSection extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               degreeType == 'Phd'
-                                  ? const Color(0xFF2563FF)
+                                  ? AppColors.primary
                                   : Colors.transparent,
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -191,7 +192,7 @@ class SearchSection extends StatelessWidget {
                             color:
                                 degreeType == 'Phd'
                                     ? Colors.white
-                                    : const Color(0xFF2563FF),
+                                    : AppColors.primary,
                           ),
                         ),
                       ),
@@ -221,7 +222,7 @@ class SearchSection extends StatelessWidget {
                         borderSide: BorderSide.none,
                       ),
                       filled: true,
-                      fillColor: const Color(0xFFF5F7FA),
+                      fillColor: AppColors.cardBackground,
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 16,
@@ -263,7 +264,7 @@ class SearchSection extends StatelessWidget {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: const Color(0xFFF5F7FA),
+                    fillColor: AppColors.cardBackground,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 16,
@@ -290,7 +291,7 @@ class SearchSection extends StatelessWidget {
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563FF),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

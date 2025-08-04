@@ -1,6 +1,8 @@
 import 'package:bookss/controllers/reserved_titles.dart';
+import 'package:bookss/core/utils/input_decorations.dart';
+import 'package:bookss/view/widgets/massage_card.dart';
 import 'package:flutter/material.dart';
-import 'package:bookss/widgets/similar_thesis_card.dart';
+import 'package:bookss/view/widgets/similar_thesis_card.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -97,61 +99,11 @@ class _ReservedTitlePageState extends State<ReservedTitlePage> {
                                     TextFormField(
                                       controller: controller.thetextcontroller,
                                       textDirection: TextDirection.rtl,
-                                      decoration: InputDecoration(
-                                        hintText: 'عنوان الرسالة البحثية',
-                                        prefixIcon: const Icon(Icons.search),
-                                        border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
+                                      decoration:
+                                          AppInputDecorations.searchField(
+                                            hintText: 'عنوان الرسالة البحثية',
                                           ),
-                                          borderSide: BorderSide.none,
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide.none,
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Color(0xFF2563FF),
-                                            width: 2,
-                                          ),
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Colors.red,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Colors.red,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        filled: true,
-                                        fillColor: Colors.white,
-                                        errorStyle: TextStyle(
-                                          color: Colors.red,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 10,
-                                        ),
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                              vertical: 18,
-                                              horizontal: 16,
-                                            ),
-                                      ),
+
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().length < 10) {
@@ -222,58 +174,7 @@ class _ReservedTitlePageState extends State<ReservedTitlePage> {
                     children: [
                       if (controller.foundThesis.value != null ||
                           controller.similarTheses.isNotEmpty)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 16,
-                            horizontal: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                controller.foundThesis.value == null
-                                    ? const Color(0xFF43A047).withOpacity(
-                                      0.15,
-                                    ) // less saturated green
-                                    : const Color(0xFFFFA000).withOpacity(
-                                      0.15,
-                                    ), // less saturated amber/brown
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                controller.foundThesis.value == null
-                                    ? Icons.check_circle_outline
-                                    : Icons.warning_amber_rounded,
-                                color:
-                                    controller.foundThesis.value == null
-                                        ? const Color(0xFF43A047) // dark green
-                                        : const Color(0xFFFFA000), // dark amber
-                                size: 24,
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Text(
-                                  controller.foundThesis.value == null
-                                      ? 'العنوان غير محجوز ويمكنك استخدامه.'
-                                      : 'العنوان محجوز بالفعل وتم العثور على رسالة بحثية مطابقة.',
-                                  style: TextStyle(
-                                    color:
-                                        controller.foundThesis.value == null
-                                            ? const Color(
-                                              0xFF388E3C,
-                                            ) // text green
-                                            : const Color(
-                                              0xFF6D4C1B,
-                                            ), // text amber/brown
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                        themassagecard(controller: controller),
                       if (controller.foundThesis.value != null)
                         SimilarThesisCard(
                           thesis: controller.foundThesis.value!,

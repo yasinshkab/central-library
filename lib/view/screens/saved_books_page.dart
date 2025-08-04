@@ -1,9 +1,11 @@
-import 'package:bookss/widgets/saved_card.dart';
+import 'package:bookss/view/widgets/saved_card.dart';
 import 'package:flutter/material.dart';
+import 'package:bookss/core/theme/app_theme.dart';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-import '../controllers/thesis_controller.dart';
+import '../../controllers/thesis_controller.dart';
 
 class SavedBooksPage extends StatelessWidget {
   const SavedBooksPage({super.key});
@@ -24,7 +26,7 @@ class SavedBooksPage extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF888888),
+                          color: AppColors.lightGray,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -55,7 +57,7 @@ class SavedBooksPage extends StatelessWidget {
             child: Container(
               width: MediaQuery.of(context).size.width,
               height: 130,
-              color: const Color(0xFF2563FF),
+              color: AppColors.primary,
               child: SvgPicture.asset(
                 'assets/Sprinkle (1).svg',
                 fit: BoxFit.cover,

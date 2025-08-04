@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/thesis.dart';
+import '../../models/thesis.dart';
+import '../../core/theme/app_theme.dart';
 
 class SavedCard extends StatelessWidget {
   final Thesis thesis;
@@ -59,7 +60,7 @@ class SavedCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Divider(thickness: 1.2, color: Color(0xFFe0e0e0)),
+                Divider(thickness: 1.2, color: AppColors.borderGray),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -70,7 +71,7 @@ class SavedCard extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -101,7 +102,7 @@ class SavedCard extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -134,7 +135,7 @@ class SavedCard extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -162,7 +163,7 @@ class SavedCard extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -195,7 +196,7 @@ class SavedCard extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5F7FA),
+                          color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -227,9 +228,7 @@ class SavedCard extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: openPdf,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(
-                              0xFF2C4366,
-                            ), // Restore previous color
+                            backgroundColor: AppColors.darkBlue,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),

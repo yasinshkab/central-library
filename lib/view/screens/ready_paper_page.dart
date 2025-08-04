@@ -1,6 +1,7 @@
 import 'package:bookss/controllers/ready_paper.dart';
+import 'package:bookss/core/utils/input_decorations.dart';
 import 'package:flutter/material.dart';
-import 'package:bookss/widgets/similar_thesis_card.dart';
+import 'package:bookss/view/widgets/similar_thesis_card.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -100,62 +101,11 @@ class _ReadyPaperPageState extends State<ReadyPaperPage> {
                                     TextFormField(
                                       controller: controller.thetextcontroller,
                                       textDirection: TextDirection.rtl,
-                                      decoration: InputDecoration(
-                                        hintText: ' أدخل إسم الباحث',
-                                        prefixIcon: const Icon(Icons.search),
-                                        border: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
+                                      decoration:
+                                          AppInputDecorations.searchField(
+                                            hintText: ' أدخل إسم الباحث',
                                           ),
-                                          borderSide: BorderSide.none,
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide.none,
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Color(0xFF2563FF),
-                                            width: 2,
-                                          ),
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Colors.red,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: Colors.red,
-                                            width: 1.5,
-                                          ),
-                                        ),
-                                        filled: true,
-                                        fillColor:
-                                            Colors.white, // Always pure white
-                                        errorStyle: TextStyle(
-                                          color: Colors.red,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 10,
-                                        ),
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                              vertical: 18,
-                                              horizontal: 16,
-                                            ),
-                                      ),
+
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().length < 5) {

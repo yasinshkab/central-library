@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:bookss/core/theme/app_theme.dart';
+
 import 'package:bookss/models/thesis.dart';
 
 class SimilarThesisCard extends StatelessWidget {
@@ -17,7 +19,7 @@ class SimilarThesisCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.book, color: const Color(0xFF2563FF), size: 22),
+                Icon(Icons.book, color: AppColors.primary, size: 22),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -25,7 +27,7 @@ class SimilarThesisCard extends StatelessWidget {
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
-                      color: Color(0xFF2563FF),
+                      color: AppColors.primary,
                     ),
                   ),
                 ),

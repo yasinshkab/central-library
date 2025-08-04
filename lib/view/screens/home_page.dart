@@ -1,14 +1,15 @@
 import 'package:bookss/controllers/home_controller.dart';
 import 'package:bookss/controllers/thesis_controller.dart';
-import 'package:bookss/services/thesis_api_service.dart';
-import 'package:bookss/sections/recently_added.dart';
-import 'package:bookss/widgets/thesis_card.dart';
-import 'package:bookss/sections/search_section.dart';
+import 'package:bookss/core/thesis_api_service.dart';
+import 'package:bookss/core/utils/respose_nav.dart';
+import 'package:bookss/view/sections/recently_added.dart';
+import 'package:bookss/view/widgets/thesis_card.dart';
+import 'package:bookss/view/sections/search_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
-import '../models/thesis.dart';
+import '../../models/thesis.dart';
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 
 typedef SaveCallback = void Function(Thesis thesis);
@@ -17,43 +18,29 @@ typedef IsSavedCallback = bool Function(Thesis thesis);
 class HomePage extends StatefulWidget {
   final SaveCallback onSave;
   final IsSavedCallback isSaved;
-  final List<Thesis> savedTheses;
-  final List<Thesis> allTheses;
-  const HomePage({
-    super.key,
-    required this.onSave,
-    required this.isSaved,
-    required this.savedTheses,
-    required this.allTheses,
-  });
+  const HomePage({super.key, required this.onSave, required this.isSaved});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  final TextEditingController _searchController = TextEditingController();
   HomePageController homecontroller = Get.put(HomePageController());
-  // Add controllers for university and specialization autocomplete fields
-  final TextEditingController universityController = TextEditingController();
-  TextEditingController _specializationController = TextEditingController();
+
   List<Thesis> _searchResults = [];
-  int _totalResults = 0;
-  int _currentPage = 1;
-  int _lastPage = 1;
+
   final Map<int, List<Thesis>> _pageCache = {};
   final ScrollController _scrollController = ScrollController();
-  ThesisController controller = Get.put(ThesisController());
+  ThesisController controller = Get.find();
+  // ThesisController()
   University? _selectedUniversity;
   Specialization? _selectedSpecialization;
-  bool isSearching = false;
-  String? _searchWarning;
   String _searchMode = 'title'; // 'title' or 'author'
   String _degreeType = 'Master';
   void onSearch({int page = 1}) async {
-    String query = _searchController.text.trim();
+    String query = homecontroller.searchController.text.trim();
     setState(() {
-      _searchWarning = null;
+      homecontroller.searchWarning = null;
     });
     // Scroll to top when changing page
     if (_scrollController.hasClients) {
@@ -103,13 +90,13 @@ class _HomePageState extends State<HomePage> {
     if (_pageCache.containsKey(page)) {
       setState(() {
         _searchResults = _pageCache[page]!;
-        _currentPage = page;
-        isSearching = false;
+        homecontroller.currentPage = page;
+        homecontroller.isSearching.value = false;
       });
       return;
     }
     try {
-      isSearching = true;
+      homecontroller.isSearching.value = true;
       final api = ThesisApiService();
       int degreeId =
           _degreeType == 'Phd' ? 1 : (_degreeType == 'Master' ? 3 : 0);
@@ -126,10 +113,10 @@ class _HomePageState extends State<HomePage> {
       final pagination = result['pagination'] as Map<String, dynamic>?;
       setState(() {
         _searchResults = theses;
-        isSearching = false;
-        _currentPage = pagination?['current_page'] ?? 1;
-        _lastPage = pagination?['last_page'] ?? 1;
-        _totalResults = pagination?['total'] ?? theses.length;
+        homecontroller.isSearching.value = false;
+        homecontroller.currentPage = pagination?['current_page'] ?? 1;
+        homecontroller.lastPage = pagination?['last_page'] ?? 1;
+        homecontroller.totalResults = pagination?['total'] ?? theses.length;
         _pageCache[page] = theses;
       });
       if (mounted && theses.isEmpty) {
@@ -162,21 +149,16 @@ class _HomePageState extends State<HomePage> {
         );
       }
     } catch (e) {
-      isSearching = false;
+      homecontroller.isSearching.value = false;
       setState(() {
-        _searchWarning = 'حدث خطأ أثناء البحث. حاول مرة أخرى.';
+        homecontroller.searchWarning = 'حدث خطأ أثناء البحث. حاول مرة أخرى.';
         _searchResults = [];
-        _totalResults = 0;
-        _currentPage = 1;
-        _lastPage = 1;
+        homecontroller.totalResults = 0;
+        homecontroller.currentPage = 1;
+        homecontroller.lastPage = 1;
       });
     }
   }
-
-  // late List filtered;
-  // void _viewThesis(Thesis thesis) {
-  //   // Add navigation to details if needed
-  // }
 
   final FocusNode _uniFocusNode = FocusNode();
 
@@ -191,19 +173,15 @@ class _HomePageState extends State<HomePage> {
       setState(() {}); // Rebuild to update saved icon state
     });
     _uniFocusNode.addListener(() {
-      if (_uniFocusNode.hasFocus && universityController.text.isEmpty) {
-        universityController.text = ' ';
+      if (_uniFocusNode.hasFocus &&
+          homecontroller.universityController.text.isEmpty) {
+        homecontroller.universityController.text = ' ';
         Future.delayed(const Duration(milliseconds: 10), () {
-          universityController.clear();
+          homecontroller.universityController.clear();
         });
       }
     });
   }
-
-  // List<Specialization> get filteredSpecializations {
-  //   if (_selectedUniversity == null) return [];
-  //   return _selectedUniversity!.specializations;
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -230,13 +208,15 @@ class _HomePageState extends State<HomePage> {
                         left: 12,
                       ),
                       child: SearchSection(
-                        isSearching: isSearching,
-                        searchController: _searchController,
-                        universityController: universityController,
-                        specializationController: _specializationController,
+                        isSearching: homecontroller.isSearching.value,
+                        searchController: homecontroller.searchController,
+                        universityController:
+                            homecontroller.universityController,
+                        specializationController:
+                            homecontroller.specializationController,
                         degreeType: _degreeType,
                         searchMode: _searchMode,
-                        searchWarning: _searchWarning,
+                        searchWarning: homecontroller.searchWarning,
                         searchResults: _searchResults,
                         onSearchModeChanged: (mode) {
                           setState(() {
@@ -283,24 +263,26 @@ class _HomePageState extends State<HomePage> {
                           // }
                         },
                         onClearFilters: () {
-                          _searchController.clear();
-                          universityController.clear();
-                          _specializationController.clear();
+                          homecontroller.searchController.clear();
+                          homecontroller.universityController.clear();
+                          homecontroller.specializationController.clear();
                           _pageCache.clear();
                           setState(() {
                             _selectedUniversity = null;
                             _selectedSpecialization = null;
                             _degreeType = 'Master';
                             _searchResults = [];
-                            _searchWarning = null;
+                            homecontroller.searchWarning = null;
                           });
                         },
                         onUniversitySelected: (university) async {
-                          universityController.text = university.name;
+                          homecontroller.universityController.text =
+                              university.name;
                           setState(() {
                             _selectedSpecialization = null;
-                            _specializationController.dispose();
-                            _specializationController = TextEditingController();
+                            homecontroller.specializationController.dispose();
+                            homecontroller.specializationController =
+                                TextEditingController();
                             _selectedUniversity = university;
                             _pageCache
                                 .clear(); // Clear cache when university changes
@@ -318,7 +300,7 @@ class _HomePageState extends State<HomePage> {
                         onSpecializationSelected: (specialization) {
                           setState(() {
                             _selectedSpecialization = specialization;
-                            _specializationController.text =
+                            homecontroller.specializationController.text =
                                 specialization.name;
                             _pageCache
                                 .clear(); // Clear cache when specialization changes
@@ -337,7 +319,7 @@ class _HomePageState extends State<HomePage> {
                         children: [
                           if (_searchResults.isNotEmpty) ...[
                             Text(
-                              'نتائج البحث ($_totalResults):',
+                              'نتائج البحث (${homecontroller.totalResults}):',
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -364,107 +346,29 @@ class _HomePageState extends State<HomePage> {
                                 );
                               },
                             ),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        _currentPage > 1
-                                            ? const Color(0xFF2563FF)
-                                            : const Color(0xFFE5EAF2),
-                                    foregroundColor:
-                                        _currentPage > 1
-                                            ? Colors.white
-                                            : const Color(0xFFB0B8C1),
-                                    elevation: 0,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(18),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 24,
-                                      vertical: 12,
-                                    ),
-                                  ),
-                                  onPressed:
-                                      (_currentPage > 1 && !isSearching)
-                                          ? () {
-                                            onSearch(page: _currentPage - 1);
-                                          }
-                                          : null,
-                                  child: const Text(
-                                    'السابق',
-                                    style: TextStyle(
-                                      fontFamily: 'Cairo',
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 14,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(18),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black12,
-                                        blurRadius: 4,
-                                        offset: Offset(0, 2),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Text(
-                                    'صفحة $_currentPage من $_lastPage',
-                                    style: const TextStyle(
-                                      fontFamily: 'Cairo',
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                      color: Color(0xFF2563FF),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        _currentPage < _lastPage
-                                            ? const Color(0xFF2563FF)
-                                            : const Color(0xFFE5EAF2),
-                                    foregroundColor:
-                                        _currentPage < _lastPage
-                                            ? Colors.white
-                                            : const Color(0xFFB0B8C1),
-                                    elevation: 0,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(18),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 24,
-                                      vertical: 12,
-                                    ),
-                                  ),
-                                  onPressed:
-                                      (_currentPage < _lastPage && !isSearching)
-                                          ? () {
-                                            onSearch(page: _currentPage + 1);
-                                          }
-                                          : null,
-                                  child: const Text(
-                                    'التالي',
-                                    style: TextStyle(
-                                      fontFamily: 'Cairo',
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            resposenavigation(
+                              currentPage: homecontroller.currentPage,
+                              lastPage: homecontroller.lastPage,
+                              isSearching: homecontroller.isSearching.value,
+                              onSearchPrev:
+                                  (homecontroller.currentPage > 1 &&
+                                          !homecontroller.isSearching.value)
+                                      ? () {
+                                        onSearch(
+                                          page: homecontroller.currentPage - 1,
+                                        );
+                                      }
+                                      : () {},
+                              onSearchNext:
+                                  (homecontroller.currentPage <
+                                              homecontroller.lastPage &&
+                                          !homecontroller.isSearching.value)
+                                      ? () {
+                                        onSearch(
+                                          page: homecontroller.currentPage + 1,
+                                        );
+                                      }
+                                      : () {},
                             ),
                           ],
 
@@ -531,11 +435,11 @@ class _HomePageState extends State<HomePage> {
 
   // Helper function to normalize Arabic text (removes diacritics and unifies forms)
 
-  @override
-  void dispose() {
-    _searchController.dispose();
-    universityController.dispose();
-    _specializationController.dispose();
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   homecontroller.searchController.dispose();
+  //   homecontroller.universityController.dispose();
+  //   _specializationController.dispose();
+  //   super.dispose();
+  // }
 }

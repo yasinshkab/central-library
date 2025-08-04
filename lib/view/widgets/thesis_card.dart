@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:bookss/core/theme/app_theme.dart';
+
 import 'package:url_launcher/url_launcher.dart';
-import '../models/thesis.dart';
+import '../../models/thesis.dart';
 
 class ThesisCard extends StatelessWidget {
   final Thesis thesis;
@@ -38,7 +40,7 @@ class ThesisCard extends StatelessWidget {
                 width: 360,
                 height: 342,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2C4366),
+                  color: AppColors.darkBlue,
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: Align(
@@ -102,7 +104,7 @@ class ThesisCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Divider(thickness: 1.2, color: Color(0xFFe0e0e0)),
+                      Divider(thickness: 1.2, color: AppColors.borderGray),
                       const SizedBox(height: 8),
                       Row(
                         children: [
@@ -113,7 +115,7 @@ class ThesisCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F7FA),
+                                color: AppColors.cardBackground,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -149,7 +151,7 @@ class ThesisCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F7FA),
+                                color: AppColors.cardBackground,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -177,7 +179,7 @@ class ThesisCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F7FA),
+                                color: AppColors.cardBackground,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -210,7 +212,7 @@ class ThesisCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F7FA),
+                                color: AppColors.cardBackground,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -243,7 +245,7 @@ class ThesisCard extends StatelessWidget {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF5F7FA),
+                                color: AppColors.cardBackground,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(

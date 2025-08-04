@@ -1,6 +1,6 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:bookss/models/thesis.dart';
-import 'package:bookss/services/thesis_api_service.dart';
+import 'package:bookss/core/thesis_api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

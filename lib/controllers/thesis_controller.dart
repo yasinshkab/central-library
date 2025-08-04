@@ -4,10 +4,14 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/thesis.dart';
-import '../services/thesis_api_service.dart';
+import '../core/thesis_api_service.dart';
 
 class ThesisController extends GetxController {
   final ThesisApiService _api = ThesisApiService();
+  SharedPreferences? _prefs;
+  
+  // Getter for external access
+  ThesisApiService get api => _api;
 
   var theses = <Thesis>[].obs;
   var universities = <University>[].obs;
@@ -17,9 +21,14 @@ class ThesisController extends GetxController {
   var savedTheses = <Thesis>[].obs;
   @override
   void onInit() {
+    _initPrefs();
     fetchUniversitiesAndSpecializations();
     loadSavedTheses();
     super.onInit();
+  }
+  
+  Future<void> _initPrefs() async {
+    _prefs ??= await SharedPreferences.getInstance();
   }
 
   openthepdf(thesis) async {

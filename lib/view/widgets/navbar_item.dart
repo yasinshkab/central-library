@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:bookss/core/theme/app_theme.dart';
 
 Widget buildNavItem({
   required void Function() onTap,
@@ -16,7 +17,7 @@ Widget buildNavItem({
       decoration: BoxDecoration(
         color:
             isActive
-                ? const Color(0xFF2563FF).withOpacity(0.12)
+                ? AppColors.primaryLight
                 : Colors.transparent,
         borderRadius: BorderRadius.circular(18),
       ),
@@ -25,14 +26,14 @@ Widget buildNavItem({
         children: [
           Icon(
             icon,
-            color: isActive ? const Color(0xFF2563FF) : Colors.black38,
+            color: isActive ? AppColors.primary : Colors.black38,
             size: 24,
           ),
           const SizedBox(height: 4),
           AnimatedDefaultTextStyle(
             duration: const Duration(milliseconds: 300),
             style: TextStyle(
-              color: isActive ? const Color(0xFF2563FF) : Colors.black38,
+              color: isActive ? AppColors.primary : Colors.black38,
               fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
               fontSize: 11,
             ),

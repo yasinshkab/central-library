@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controllers/thesis_controller.dart';
+import '../../controllers/thesis_controller.dart';
 import '../widgets/thesis_card.dart';
-import '../models/thesis.dart';
+import '../../models/thesis.dart';
 
 typedef SaveCallback = void Function(Thesis thesis);
 typedef IsSavedCallback = bool Function(Thesis thesis);

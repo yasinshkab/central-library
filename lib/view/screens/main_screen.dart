@@ -1,9 +1,9 @@
-import 'package:bookss/screens/ready_paper_page.dart';
-import 'package:bookss/widgets/navbar_item.dart';
+import 'package:bookss/view/screens/ready_paper_page.dart';
+import 'package:bookss/view/widgets/navbar_item.dart';
 import 'package:flutter/material.dart';
-import 'package:bookss/screens/home_page.dart';
-import 'package:bookss/screens/saved_books_page.dart';
-import 'package:bookss/screens/reserved_titles_page.dart';
+import 'package:bookss/view/screens/home_page.dart';
+import 'package:bookss/view/screens/saved_books_page.dart';
+import 'package:bookss/view/screens/reserved_titles_page.dart';
 import 'package:get/get.dart';
 import 'package:bookss/controllers/thesis_controller.dart';
 
@@ -15,8 +15,15 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  final ThesisController controller = Get.put(ThesisController());
+  late final ThesisController controller;
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.put(ThesisController());
+  }
+
   void _onNavTap(int index) {
     setState(() {
       _selectedIndex = index;
@@ -32,17 +39,13 @@ class _MainScreenState extends State<MainScreen> {
         children: [
           HomePage(
             onSave: (thesis) {
-              final controller = Get.find<ThesisController>();
               if (controller.isThesisSaved(thesis)) {
                 controller.removeThesis(thesis);
               } else {
                 controller.saveThesis(thesis);
               }
             },
-            isSaved:
-                (thesis) => Get.find<ThesisController>().isThesisSaved(thesis),
-            savedTheses: Get.find<ThesisController>().savedTheses,
-            allTheses: controller.theses,
+            isSaved: (thesis) => controller.isThesisSaved(thesis),
           ),
           SavedBooksPage(),
           ReservedTitlePage(),
