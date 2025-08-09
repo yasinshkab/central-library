@@ -39,7 +39,7 @@ class SavedBooksPage extends StatelessWidget {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2.0),
                           child: SavedCard(
-                            openPdf: () => controller.openthepdf(thesis),
+                            openPdf: () => controller.openPdf(context, thesis),
                             thesis: thesis,
                             isSaved: true,
                             onSave: () => controller.removeThesis(thesis),
@@ -75,7 +75,7 @@ class SavedBooksPage extends StatelessWidget {
                   child: Text(
                     'الرسائل المحفوظة',
                     style: TextStyle(
-                      fontFamily: 'Cairo',
+                      //fontFamily: 'Cairo',
                       fontSize: 30,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,

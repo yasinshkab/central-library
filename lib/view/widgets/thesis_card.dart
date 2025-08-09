@@ -1,29 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:bookss/core/theme/app_theme.dart';
 
-import 'package:url_launcher/url_launcher.dart';
 import '../../models/thesis.dart';
 
 class ThesisCard extends StatelessWidget {
   final Thesis thesis;
   final VoidCallback? onSave;
   final bool isSaved;
-
+  final void Function()? onTap;
   const ThesisCard({
     super.key,
     required this.thesis,
     this.onSave,
     this.isSaved = false,
+    this.onTap,
   });
-
-  void _openPdf(BuildContext context) async {
-    final String baseUrl = 'https://alalem.c-library.org';
-    String pdfUrl = thesis.pdfPath;
-    pdfUrl = baseUrl + pdfUrl;
-    final uri = Uri.parse(pdfUrl);
-    await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
-    print("$uri");
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +26,7 @@ class ThesisCard extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             GestureDetector(
-              onTap: () => _openPdf(context),
+              onTap: onTap,
               child: Container(
                 width: 360,
                 height: 342,

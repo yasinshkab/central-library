@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,7 +10,7 @@ import '../core/thesis_api_service.dart';
 class ThesisController extends GetxController {
   final ThesisApiService _api = ThesisApiService();
   SharedPreferences? _prefs;
-  
+
   // Getter for external access
   ThesisApiService get api => _api;
 
@@ -26,17 +27,18 @@ class ThesisController extends GetxController {
     loadSavedTheses();
     super.onInit();
   }
-  
+
   Future<void> _initPrefs() async {
     _prefs ??= await SharedPreferences.getInstance();
   }
 
-  openthepdf(thesis) async {
-    final String baseUrl = 'https://alalem.c-library.org';
+  void openPdf(BuildContext context, thesis) async {
+    final String baseUrl = "https://${ThesisApiService.main}";
     String pdfUrl = thesis.pdfPath;
     pdfUrl = baseUrl + pdfUrl;
     final uri = Uri.parse(pdfUrl);
     await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
+    print("$uri");
   }
 
   Future<void> fetchUniversitiesAndSpecializations() async {
@@ -56,7 +58,7 @@ class ThesisController extends GetxController {
     try {
       isLoading.value = true;
       error.value = '';
-      theses.value = await _api.fetchTheses();
+      theses.value = await _api.fetchLatestTheses();
     } catch (e) {
       error.value = e.toString();
     } finally {
@@ -99,15 +101,7 @@ class ThesisController extends GetxController {
     await prefs.setStringList('saved_theses', saved);
   }
 
-  // Returns a filtered list of universities for DropdownSearch async search
-  Future<List<University>> onFind(String? filter) async {
-    if (filter == null || filter.isEmpty) {
-      return universities;
-    }
-    return universities.where((u) => u.name.contains(filter)).toList();
-  }
-
-  // Fetch and set universities with specializations (guests API)
+  //Fetch and set universities with specializations (guests API)
   Future<void> fetchUniversitiesWithSpecializationsAndSet() async {
     const url =
         'https://alalem.c-library.org/api/universities-with-specializations-guests';
@@ -157,6 +151,14 @@ class ThesisController extends GetxController {
     return null;
   }
 }
+
+// Returns a filtered list of universities for DropdownSearch async search
+// Future<List<University>> onFind(String? filter) async {
+//   if (filter == null || filter.isEmpty) {
+//     return universities;
+//   }
+//   return universities.where((u) => u.name.contains(filter)).toList();
+// }
 
 String normalizeArabic(String input) {
   // Remove Arabic diacritics

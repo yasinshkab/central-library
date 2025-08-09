@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '../../core/theme/app_theme.dart';
 
 class StatusContainer extends StatelessWidget {
   final bool isSuccess;
@@ -16,15 +16,18 @@ class StatusContainer extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
       decoration: BoxDecoration(
-        color: isSuccess 
-          ? AppColors.success.withOpacity(0.15)
-          : AppColors.warning.withOpacity(0.15),
+        color:
+            isSuccess
+                ? AppColors.success.withOpacity(0.15)
+                : AppColors.warning.withOpacity(0.15),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
           Icon(
-            isSuccess ? Icons.check_circle_outline : Icons.warning_amber_rounded,
+            isSuccess
+                ? Icons.check_circle_outline
+                : Icons.warning_amber_rounded,
             color: isSuccess ? AppColors.success : AppColors.warning,
             size: 24,
           ),

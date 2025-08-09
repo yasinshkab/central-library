@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'dart:convert';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
@@ -6,7 +8,7 @@ import '../models/thesis.dart';
 class ThesisApiService {
   static final String main = dotenv.env['API_MAIN']!;
   static final String latestUrl =
-      'https://${dotenv.env['API_MAIN']}${dotenv.env['API_THESES_PATH']}';
+      'https://${dotenv.env['API_MAIN']}${dotenv.env['API_LATEST_THESES_PATH']}';
   static final String universitiesUrl =
       'https://${dotenv.env['API_MAIN']}${dotenv.env['API_UNIVERSITIES_PATH']}';
   static final String specializationsUrl =
@@ -16,7 +18,7 @@ class ThesisApiService {
   static final String reservedTitlesPath =
       dotenv.env['API_ReservedTitlesPath']!;
 
-  Future<List<Thesis>> fetchTheses() async {
+  Future<List<Thesis>> fetchLatestTheses() async {
     final response = await http.get(Uri.parse(latestUrl));
     if (response.statusCode == 200) {
       final decoded = json.decode(response.body);
@@ -166,38 +168,6 @@ class ThesisApiService {
       return data.map((e) => Specialization.fromMap(e)).toList();
     } else {
       throw Exception('Failed to load specializations');
-    }
-  }
-
-  Future<List<Thesis>> searchTheses(
-    String query, {
-    String? title,
-    String? author,
-    int? universityId,
-    int? specializationId,
-    int? degreeId,
-    String? year,
-  }) async {
-    final Map<String, String> params = {};
-    if (title != null && title.isNotEmpty) params['title'] = title;
-    if (author != null && author.isNotEmpty) params['author'] = author;
-    if (universityId != null) params['university_id'] = universityId.toString();
-    if (specializationId != null) {
-      params['specialization_id'] = specializationId.toString();
-    }
-    if (degreeId != null) params['degree_id'] = degreeId.toString();
-    if (year != null && year.isNotEmpty) params['year'] = year;
-    final uri = Uri.https('alalem.c-library.org', '/api/theses/search', params);
-    final response = await http.get(uri);
-    if (response.statusCode == 200) {
-      final decoded = json.decode(response.body);
-      final List data =
-          decoded is Map && decoded.containsKey('data')
-              ? decoded['data']
-              : (decoded is List ? decoded : []);
-      return data.map((e) => Thesis.fromMap(e)).toList();
-    } else {
-      throw Exception('Failed to search theses');
     }
   }
 }

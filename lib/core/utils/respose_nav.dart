@@ -30,7 +30,7 @@ Widget resposenavigation({
         child: const Text(
           'السابق',
           style: TextStyle(
-            fontFamily: 'Cairo',
+            //fontFamily: 'Cairo',
             fontWeight: FontWeight.bold,
             fontSize: 14,
           ),
@@ -53,7 +53,7 @@ Widget resposenavigation({
         child: Text(
           'صفحة $currentPage من $lastPage',
           style: const TextStyle(
-            fontFamily: 'Cairo',
+            //fontFamily: 'Cairo',
             fontWeight: FontWeight.bold,
             fontSize: 14,
             color: Color(0xFF2563FF),
@@ -85,7 +85,7 @@ Widget resposenavigation({
         child: const Text(
           'التالي',
           style: TextStyle(
-            fontFamily: 'Cairo',
+            //fontFamily: 'Cairo',
             fontWeight: FontWeight.bold,
             fontSize: 14,
           ),

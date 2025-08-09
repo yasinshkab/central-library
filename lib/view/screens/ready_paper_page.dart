@@ -24,11 +24,8 @@ class _ReadyPaperPageState extends State<ReadyPaperPage> {
           slivers: [
             SliverAppBar(
               pinned: true,
-              expandedHeight:
-                  MediaQuery.of(context).size.height *
-                  0.31, // taller when expanded
-              collapsedHeight:
-                  80, // taller when collapsed (default is kToolbarHeight)
+              expandedHeight: MediaQuery.of(context).size.height * 0.35,
+              collapsedHeight: 72,
               backgroundColor: const Color(0xFF2563FF),
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
@@ -108,7 +105,7 @@ class _ReadyPaperPageState extends State<ReadyPaperPage> {
 
                                       validator: (value) {
                                         if (value == null ||
-                                            value.trim().length < 5) {
+                                            value.trim().length < 8) {
                                           return 'يجب إدخال أكثر من 8 أحرف للبحث';
                                         }
                                         return null;
@@ -227,24 +224,10 @@ class _ReadyPaperPageState extends State<ReadyPaperPage> {
                             ],
                           ),
                         ),
-                      // if (controller.foundThesis.value != null)
-                      //   SimilarThesisCard(
-                      //     thesis: controller.foundThesis.value!,
-                      //   ),
-                      if (
-                      // controller.foundThesis.value == null &&
-                      controller.readypaper.isNotEmpty)
+                      if (controller.readypaper.isNotEmpty)
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // const Text(
-                            //   'عناوين مشابهة:',
-                            //   style: TextStyle(
-                            //     color: Color(0xFF2563FF),
-                            //     fontWeight: FontWeight.bold,
-                            //     fontSize: 18,
-                            //   ),
-                            // ),
                             const SizedBox(height: 8),
                             Padding(
                               padding: const EdgeInsets.only(bottom: 40.0),

@@ -24,9 +24,9 @@ class _ReservedTitlePageState extends State<ReservedTitlePage> {
         body: CustomScrollView(
           slivers: [
             SliverAppBar(
-              collapsedHeight: 80,
+              collapsedHeight: 72,
               pinned: true,
-              expandedHeight: MediaQuery.of(context).size.height * 0.32,
+              expandedHeight: MediaQuery.of(context).size.height * 0.35,
               backgroundColor: const Color(0xFF2563FF),
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
@@ -176,37 +176,43 @@ class _ReservedTitlePageState extends State<ReservedTitlePage> {
                           controller.similarTheses.isNotEmpty)
                         themassagecard(controller: controller),
                       if (controller.foundThesis.value != null)
-                        SimilarThesisCard(
-                          thesis: controller.foundThesis.value!,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: SimilarThesisCard(
+                            thesis: controller.foundThesis.value!,
+                          ),
                         ),
                       if (controller.foundThesis.value == null &&
                           controller.similarTheses.isNotEmpty)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'عناوين مشابهة:',
-                              style: TextStyle(
-                                color: Color(0xFF2563FF),
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'عناوين مشابهة:',
+                                style: TextStyle(
+                                  color: Color(0xFF2563FF),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 40.0),
-                              child: ListView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: controller.similarTheses.length,
-                                itemBuilder: (context, index) {
-                                  final thesis =
-                                      controller.similarTheses[index];
-                                  return SimilarThesisCard(thesis: thesis);
-                                },
+                              const SizedBox(height: 8),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 40.0),
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: controller.similarTheses.length,
+                                  itemBuilder: (context, index) {
+                                    final thesis =
+                                        controller.similarTheses[index];
+                                    return SimilarThesisCard(thesis: thesis);
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                     ],
                   ),

@@ -13,12 +13,9 @@ Widget buildNavItem({
     child: AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       curve: Curves.ease,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color:
-            isActive
-                ? AppColors.primaryLight
-                : Colors.transparent,
+        color: isActive ? AppColors.primaryLight : Colors.transparent,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(

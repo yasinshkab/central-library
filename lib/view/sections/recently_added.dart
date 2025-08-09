@@ -51,6 +51,7 @@ class RecentlyAdded extends StatelessWidget {
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width - 40,
                             child: ThesisCard(
+                              onTap: () => controller.openPdf(context, thesis),
                               thesis: thesis,
                               isSaved: isSaved(thesis),
                               onSave: () => onSave(thesis),
